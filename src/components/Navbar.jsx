@@ -59,6 +59,12 @@ export default function Navbar({ onOpenContact }) {
               Sobre Nós
             </button>
             <button
+              onClick={() => handleNavClick('planos')}
+              className="hover:text-[#22C55E] transition-colors"
+            >
+              Planos & Demo
+            </button>
+            <button
               onClick={() => handleNavClick('metodologia')}
               className="hover:text-[#22C55E] transition-colors"
             >
@@ -110,6 +116,12 @@ export default function Navbar({ onOpenContact }) {
             className="block w-full text-left px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-[#22C55E] font-medium"
           >
             Sobre Nós
+          </button>
+          <button
+            onClick={() => handleNavClick('planos')}
+            className="block w-full text-left px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-[#22C55E] font-medium"
+          >
+            Planos & Demo
           </button>
           <button
             onClick={() => handleNavClick('metodologia')}
