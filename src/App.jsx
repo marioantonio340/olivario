@@ -3,31 +3,42 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Solutions from './components/Solutions';
 import BrandDNA from './components/BrandDNA';
+import PlansDemo from './components/PlansDemo';
 import Methodology from './components/Methodology';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 
 export default function App() {
-  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [contactContext, setContactContext] = useState(null);
+
+  const openContact = (context) => {
+    if (context && typeof context === 'object' && !('nativeEvent' in context)) {
+      setContactContext(context);
+    } else {
+      setContactContext({});
+    }
+  };
 
   return (
     <div id="top" className="min-h-screen bg-[#0B132B] flex flex-col justify-between selection:bg-[#22C55E]/30 selection:text-white">
-      <Navbar onOpenContact={() => setIsContactOpen(true)} />
+      <Navbar onOpenContact={openContact} />
 
       <main className="flex-grow">
-        <Hero onOpenContact={() => setIsContactOpen(true)} />
-        <Solutions onOpenContact={() => setIsContactOpen(true)} />
+        <Hero onOpenContact={openContact} />
+        <Solutions onOpenContact={openContact} />
         <BrandDNA />
-        <Methodology onOpenContact={() => setIsContactOpen(true)} />
-        <ContactSection onOpenContact={() => setIsContactOpen(true)} />
+        <PlansDemo onOpenContact={openContact} />
+        <Methodology onOpenContact={openContact} />
+        <ContactSection onOpenContact={openContact} />
       </main>
 
-      <Footer onOpenContact={() => setIsContactOpen(true)} />
+      <Footer onOpenContact={openContact} />
 
       <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
+        isOpen={contactContext !== null}
+        context={contactContext}
+        onClose={() => setContactContext(null)}
       />
     </div>
   );

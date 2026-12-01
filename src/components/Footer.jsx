@@ -58,6 +58,14 @@ export default function Footer({ onOpenContact }) {
               </li>
               <li>
                 <button
+                  onClick={() => scrollTo('planos')}
+                  className="hover:text-[#22C55E] transition-colors"
+                >
+                  Planos & Demo
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => scrollTo('metodologia')}
                   className="hover:text-[#22C55E] transition-colors"
                 >
