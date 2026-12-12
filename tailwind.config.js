@@ -7,22 +7,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#0B132B',
-        olive: '#22C55E',
-        lime: '#84CC16',
-        electric: '#0284C7',
-        'slate-light': '#F8FAFC',
-        'dark-slate': '#0F172A',
+        carbon: '#0E1213',
+        surface: '#151B1C',
+        'surface-deep': '#101516',
+        mineral: '#222C2E',
+        petrol: '#38A39D',
+        'petrol-hover': '#2F8F89',
+        'petrol-deep': '#1E4D4B',
+        'petrol-tint': '#132626',
+        'petrol-border': '#214544',
+        ice: '#F2F5F5',
+        'slate-mineral': '#95A3A6',
       },
       fontFamily: {
-        sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      }
     },
   },
   plugins: [],
 }
-

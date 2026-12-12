@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, MessageSquare } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 export default function Navbar({ onOpenContact }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setScrolled(window.scrollY > 16);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -17,69 +18,57 @@ export default function Navbar({ onOpenContact }) {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const navItems = [
+    { id: 'solucoes', label: 'Soluções' },
+    { id: 'dna', label: 'Sobre Nós' },
+    { id: 'metodologia', label: 'Como Trabalhamos' },
+    { id: 'contato', label: 'Contato' },
+  ];
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 border-b ${
         scrolled
-          ? 'bg-[#0B132B]/95 backdrop-blur-md border-b border-slate-800/80 shadow-lg'
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-carbon/95 backdrop-blur-md border-mineral'
+          : 'bg-carbon/70 backdrop-blur-sm border-mineral/60'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Official Brand Logo */}
+        <div className="flex items-center justify-between h-18 py-3.5">
+          {/* Official Brand Logo v2.0 */}
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center focus:outline-none py-2"
+            className="flex items-center focus:outline-none"
             aria-label="Olivario Software Home"
           >
-            <img
-              src="/logo-olivario-dark.svg"
-              alt="Olivario Software"
-              className="h-9 sm:h-10 w-auto min-w-[140px] object-contain"
-            />
+            <BrandLogo />
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-            <button
-              onClick={() => handleNavClick('solucoes')}
-              className="hover:text-[#22C55E] transition-colors"
-            >
-              Soluções
-            </button>
-            <button
-              onClick={() => handleNavClick('dna')}
-              className="hover:text-[#22C55E] transition-colors"
-            >
-              Sobre Nós
-            </button>
-            <button
-              onClick={() => handleNavClick('metodologia')}
-              className="hover:text-[#22C55E] transition-colors"
-            >
-              Como Trabalhamos
-            </button>
-            <button
-              onClick={() => handleNavClick('contato')}
-              className="hover:text-[#22C55E] transition-colors"
-            >
-              Contato
-            </button>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-mineral">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.id)}
+                className="hover:text-ice transition-colors"
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           {/* Action CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center">
             <button
               onClick={onOpenContact}
-              className="px-5 py-2.5 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#0B132B] font-bold text-sm transition-all shadow-lg shadow-[#22C55E]/20 flex items-center gap-2"
+              className="px-4 py-2 rounded-md bg-ice hover:bg-white text-carbon font-semibold text-sm transition-colors inline-flex items-center gap-1.5"
             >
-              <MessageSquare className="w-4 h-4" />
               Agendar Diagnóstico
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
             </button>
           </div>
 
@@ -87,10 +76,14 @@ export default function Navbar({ onOpenContact }) {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-slate-300 hover:text-white p-2 rounded-lg focus:outline-none"
+              className="text-slate-mineral hover:text-ice p-2 rounded-md border border-mineral focus:outline-none"
               aria-label="Menu"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isOpen ? (
+                <X className="w-5 h-5" strokeWidth={1.75} />
+              ) : (
+                <Menu className="w-5 h-5" strokeWidth={1.75} />
+              )}
             </button>
           </div>
         </div>
@@ -98,41 +91,26 @@ export default function Navbar({ onOpenContact }) {
 
       {/* Mobile Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-[#0F172A] border-b border-slate-800 px-4 pt-2 pb-6 space-y-3 shadow-2xl">
-          <button
-            onClick={() => handleNavClick('solucoes')}
-            className="block w-full text-left px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-[#22C55E] font-medium"
-          >
-            Soluções
-          </button>
-          <button
-            onClick={() => handleNavClick('dna')}
-            className="block w-full text-left px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-[#22C55E] font-medium"
-          >
-            Sobre Nós
-          </button>
-          <button
-            onClick={() => handleNavClick('metodologia')}
-            className="block w-full text-left px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-[#22C55E] font-medium"
-          >
-            Como Trabalhamos
-          </button>
-          <button
-            onClick={() => handleNavClick('contato')}
-            className="block w-full text-left px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-[#22C55E] font-medium"
-          >
-            Contato
-          </button>
-          <div className="pt-2 border-t border-slate-800">
+        <div className="md:hidden bg-surface border-t border-mineral px-4 pt-3 pb-5 space-y-1.5">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleNavClick(item.id)}
+              className="block w-full text-left px-3 py-2.5 rounded-md text-slate-mineral hover:bg-surface-deep hover:text-ice font-medium text-sm transition-colors"
+            >
+              {item.label}
+            </button>
+          ))}
+          <div className="pt-3 mt-2 border-t border-mineral">
             <button
               onClick={() => {
                 setIsOpen(false);
                 onOpenContact();
               }}
-              className="w-full px-4 py-3 rounded-lg bg-[#22C55E] text-[#0B132B] font-bold text-center flex items-center justify-center gap-2"
+              className="w-full px-4 py-2.5 rounded-md bg-petrol hover:bg-petrol-hover text-[#081312] font-semibold text-sm text-center inline-flex items-center justify-center gap-1.5 transition-colors"
             >
-              <MessageSquare className="w-4 h-4" />
               Agendar Diagnóstico
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
             </button>
           </div>
         </div>

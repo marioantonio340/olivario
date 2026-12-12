@@ -1,103 +1,113 @@
 import React from 'react';
-import { Search, Map, Rocket, HeartHandshake, TrendingUp, Shield } from 'lucide-react';
+import { Search, Map, Rocket, HeartHandshake, TrendingUp, Shield, ArrowRight } from 'lucide-react';
 
 const steps = [
   {
     icon: Search,
     step: '01',
     title: 'Diagnóstico de Negócio',
-    desc: 'Mapeamos seus gargalos comerciais e operacionais para identificar exatamente onde sistemas, IA ou automações trarão maior impacto.'
+    desc: 'Mapeamos seus gargalos comerciais e operacionais para identificar exatamente onde sistemas, IA ou automações trarão maior impacto.',
   },
   {
     icon: Map,
     step: '02',
     title: 'Plano Claro & Objetivo',
-    desc: 'Apresentamos um escopo transparente com prazos definidos, investimentos claros e metas mensuráveis antes de qualquer linha de configuração.'
+    desc: 'Apresentamos um escopo transparente com prazos definidos, investimentos claros e metas mensuráveis antes de qualquer linha de configuração.',
   },
   {
     icon: Rocket,
     step: '03',
     title: 'Implementação Ágil',
-    desc: 'Entregas semanais progressivas. Sua empresa não espera meses para ver valor — os ganhos operacionais já aparecem nas primeiras semanas.'
+    desc: 'Entregas semanais progressivas. Sua empresa não espera meses para ver valor — os ganhos operacionais já aparecem nas primeiras semanas.',
   },
   {
     icon: Shield,
     step: '04',
     title: 'Segurança & Governança',
-    desc: 'Todos os fluxos, integrações e dados da sua empresa operam com proteção de nível corporativo e controle estrito de acessos.'
+    desc: 'Todos os fluxos, integrações e dados da sua empresa operam com proteção de nível corporativo e controle estrito de acessos.',
   },
   {
     icon: HeartHandshake,
     step: '05',
     title: 'Treinamento da Equipe',
-    desc: 'Capacitamos seus vendedores e operadores para extrair o máximo das novas ferramentas sem resistência nem perda de tempo.'
+    desc: 'Capacitamos seus vendedores e operadores para extrair o máximo das novas ferramentas sem resistência nem perda de tempo.',
   },
   {
     icon: TrendingUp,
     step: '06',
     title: 'Evolução Contínua (ROI)',
-    desc: 'Acompanhamos os resultados pós-implantação para ajustar processos e acompanhar a escala do seu faturamento.'
-  }
+    desc: 'Acompanhamos os resultados pós-implantação para ajustar processos e acompanhar a escala do seu faturamento.',
+  },
 ];
 
 export default function Methodology({ onOpenContact }) {
   return (
-    <section id="metodologia" className="py-24 bg-[#0F172A]/40 border-y border-slate-800/60">
+    <section id="metodologia" className="py-24 border-b border-mineral">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#22C55E] mb-2">
-            Como Trabalhamos
+        <div className="max-w-2xl mb-14">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-petrol mb-3">
+            03 · Como Trabalhamos
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ice">
             Do diagnóstico inicial ao resultado em operação.
           </h2>
-          <p className="mt-4 text-slate-400">
-            Um processo estruturado para que sua empresa contrate com segurança, acompanhe cada etapa e veja retorno real rapidamente.
+          <p className="mt-4 text-slate-mineral text-sm sm:text-base leading-relaxed">
+            Um processo estruturado para que sua empresa contrate com segurança, acompanhe cada etapa com previsibilidade e veja retorno real rapidamente.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {steps.map((item, idx) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {steps.map((item) => {
             const Icon = item.icon;
             return (
               <div
-                key={idx}
-                className="bg-[#0B132B] border border-slate-800/90 rounded-2xl p-6 hover:border-[#22C55E]/40 transition-colors relative group"
+                key={item.step}
+                className="exec-card p-6 relative group"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#22C55E]/10 border border-[#22C55E]/25 flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#22C55E]" />
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-9 h-9 rounded-md bg-surface-deep border border-mineral group-hover:border-petrol/40 transition-colors flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-petrol" strokeWidth={1.75} />
                   </div>
-                  <span className="text-xs font-mono font-bold text-slate-500 group-hover:text-[#22C55E] transition-colors">
+                  <span className="font-mono text-[11px] font-medium text-slate-mineral group-hover:text-petrol transition-colors">
                     ETAPA {item.step}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+                <h3 className="font-display text-base font-bold text-ice mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-slate-mineral leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             );
           })}
         </div>
 
-        {/* Bottom CTA banner inside Methodology */}
-        <div className="mt-14 rounded-2xl bg-gradient-to-r from-[#0B132B] via-[#0F172A] to-[#0B132B] border border-[#22C55E]/25 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h3 className="text-xl font-bold text-white">
+        {/* Bottom CTA banner */}
+        <div className="mt-12 rounded-[10px] bg-surface border border-mineral p-7 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-petrol mb-1.5">
+              Diagnóstico Inicial
+            </p>
+            <h3 className="font-display text-xl font-bold text-ice">
               Quer entender como aplicar automação, sistemas ou IA na realidade da sua empresa?
             </h3>
-            <p className="text-slate-400 text-sm mt-1">
-              Agende uma conversa de 30 minutos sem compromisso para mapearmos suas oportunidades de melhoria.
+            <p className="text-slate-mineral text-sm mt-1.5">
+              Agende uma conversa de 30 minutos sem compromisso para mapearmos suas principais oportunidades de ganho operacional.
             </p>
           </div>
           <button
             onClick={onOpenContact}
-            className="shrink-0 px-7 py-3.5 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#0B132B] font-bold text-sm transition-all shadow-lg shadow-[#22C55E]/20"
+            className="shrink-0 px-6 py-3 rounded-md bg-petrol hover:bg-petrol-hover text-[#081312] font-semibold text-sm transition-colors inline-flex items-center gap-2 group"
           >
             Agendar Diagnóstico Gratuito
+            <ArrowRight
+              className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
+              strokeWidth={2}
+            />
           </button>
         </div>
       </div>
     </section>
   );
 }
-

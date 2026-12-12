@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Identidade Visual — Olivario Software (Edição 2.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background: #D8DFE0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #141B1C;
+      font-size: 10pt;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       A4 PAGE SHELL
+       ============================================================ */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #FFFFFF;
+      margin: 0 auto 14px;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+      margin-bottom: 0;
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { margin: 0; box-shadow: none; }
+    }
+
+    .page-inner {
+      padding: 16mm 17mm 14mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Page Footer */
+    .page-footer {
+      position: absolute;
+      bottom: 9mm;
+      left: 17mm;
+      right: 17mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 3mm;
+      border-top: 1px solid #E4EAEB;
+      font-size: 8pt;
+      color: #6B7B7E;
+    }
+    .page-footer .pf-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: #257A75;
+    }
+
+    /* Section Header */
+    .sec-hd {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 3.5mm;
+      border-bottom: 1.5px solid #0E1213;
+      margin-bottom: 5mm;
+    }
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11pt;
+      font-weight: 600;
+      color: #257A75;
+    }
+    .sec-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 17pt;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #0E1213;
+    }
+    .lead {
+      font-size: 9.8pt;
+      color: #465457;
+      line-height: 1.6;
+      margin-bottom: 5.5mm;
+      max-width: 96%;
+    }
+    h3.sub {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #0E1213;
+      letter-spacing: -0.015em;
+      margin-top: 5mm;
+      margin-bottom: 2.8mm;
+    }
+    .eyebrow-sm {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #257A75;
+    }
+
+    /* Cards & Grids */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+
+    .card {
+      background: #F8FAFA;
+      border: 1px solid #E1E8E9;
+      border-radius: 8px;
+      padding: 4.5mm 5mm;
+    }
+    .card-white {
+      background: #FFFFFF;
+      border: 1px solid #DCE4E6;
+      border-radius: 8px;
+      padding: 4.5mm 5mm;
+    }
+    .card-dark {
+      background: #0E1213;
+      border: 1px solid #222C2E;
+      border-radius: 10px;
+      padding: 5mm;
+      color: #F2F5F5;
+    }
+    .card h4 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0E1213;
+      margin-bottom: 1.8mm;
+    }
+    .card p, .card li {
+      font-size: 8.8pt;
+      color: #4D5C5F;
+      line-height: 1.5;
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+    }
+    .card ul li::before {
+      content: "▪";
+      color: #257A75;
+      margin-right: 6px;
+      font-size: 8pt;
+    }
+
+    /* Tables */
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+      border: 1px solid #DCE4E6;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table.tbl th {
+      background: #0E1213;
+      color: #F2F5F5;
+      text-align: left;
+      padding: 2.8mm 3.5mm;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5pt;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    table.tbl td {
+      padding: 2.7mm 3.5mm;
+      border-bottom: 1px solid #E6ECEE;
+      color: #2D383A;
+      vertical-align: top;
+    }
+    table.tbl tr:last-child td { border-bottom: none; }
+    table.tbl tr:nth-child(even) td { background: #FAFDFD; }
+
+    /* Callout */
+    .callout {
+      background: #F1F8F7;
+      border: 1px solid #C8E3E0;
+      border-left: 3px solid #257A75;
+      border-radius: 6px;
+      padding: 3.8mm 4.8mm;
+      font-size: 8.8pt;
+      color: #1D3534;
+    }
+    .callout strong { color: #0E1213; }
+
+    /* ============================================================
+       PAGE 1: COVER
+       ============================================================ */
+    .cover {
+      background: #0E1213;
+      color: #F2F5F5;
+      padding: 22mm 20mm 18mm;
+      justify-content: space-between;
+      position: relative;
+    }
+    .cover-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 163, 157, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 163, 157, 0.05) 1px, transparent 1px);
+      background-size: 18mm 18mm;
+      pointer-events: none;
+    }
+    .cover-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222C2E;
+      padding-bottom: 5mm;
+    }
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      letter-spacing: 0.1em;
+      color: #38A39D;
+      background: #132626;
+      border: 1px solid #214544;
+      padding: 4px 11px;
+      border-radius: 4px;
+    }
+    .cover-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38A39D;
+    }
+    .cover-edition {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      color: #88989B;
+      letter-spacing: 0.06em;
+    }
+    .cover-hero {
+      position: relative;
+      z-index: 2;
+      margin-top: -8mm;
+    }
+    .cover-icon {
+      margin-bottom: 10mm;
+    }
+    .cover-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 46pt;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: #F2F5F5;
+      margin-bottom: 3mm;
+    }
+    .cover-title span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13pt;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      color: #38A39D;
+      margin-top: 3mm;
+    }
+    .cover-sub {
+      font-size: 12.5pt;
+      color: #95A3A6;
+      max-width: 135mm;
+      line-height: 1.55;
+      margin-top: 7mm;
+    }
+    .cover-rule {
+      width: 24mm;
+      height: 3px;
+      background: #38A39D;
+      border-radius: 2px;
+      margin-top: 9mm;
+    }
+    .cover-palette-strip {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 3mm;
+      margin-top: 12mm;
+    }
+    .cps-chip {
+      height: 7mm;
+      border-radius: 4px;
+      border: 1px solid #222C2E;
+      display: flex;
+      align-items: center;
+      padding: 0 3mm;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7pt;
+    }
+    .cover-bottom {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid #222C2E;
+      padding-top: 6mm;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5mm;
+    }
+    .cb-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6B7B7E;
+      margin-bottom: 1.5mm;
+    }
+    .cb-val {
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: #F2F5F5;
+    }
+
+    /* Swatch cards on Page 6 */
+    .swatch-card {
+      border: 1px solid #DCE4E6;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .swatch-top {
+      height: 22mm;
+      position: relative;
+      padding: 2.5mm 3mm;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .swatch-wcag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.8pt;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+    .swatch-body {
+      padding: 3mm 3.5mm;
+    }
+    .swatch-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: #0E1213;
+      margin-bottom: 1.5mm;
+    }
+    .swatch-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.3pt;
+      color: #4D5C5F;
+      line-height: 1.55;
+    }
+
+    /* Logo Showcase tiles */
+    .logo-box {
+      border-radius: 8px;
+      border: 1px solid #DCE4E6;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-stage {
+      height: 35mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5mm;
+    }
+    .logo-cap {
+      padding: 2.6mm 4mm;
+      background: #F8FAFA;
+      border-top: 1px solid #E3EAEB;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+    }
+    .logo-cap strong { color: #0E1213; }
+    .logo-cap span { color: #637376; font-family: 'JetBrains Mono', monospace; font-size: 7pt; }
+
+    /* Do / Don't cards */
+    .dont-card {
+      border: 1px solid #F1D0D0;
+      background: #FFF9F9;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .dont-stage {
+      height: 24mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid #F4DFDF;
+      position: relative;
+    }
+    .dont-x {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dont-body {
+      padding: 2.8mm 3.5mm;
+    }
+    .dont-body strong {
+      display: block;
+      font-size: 8.3pt;
+      color: #991B1B;
+      margin-bottom: 0.8mm;
+    }
+    .dont-body p {
+      font-size: 7.7pt;
+      color: #6B3A3A;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================================================
+     PÁGINA 1 — CAPA EXECUTIVA
+     ======================================================================== -->
+<section class="page cover">
+  <div class="cover-grid-bg"></div>
+
+  <div class="cover-top">
+    <div class="cover-badge">
+      <span class="cover-badge-dot"></span>
+      IDENTIDADE VISUAL CORPORATIVA
+    </div>
+    <div class="cover-edition">BRAND BOOK · EDIÇÃO 2.0</div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="cover-icon">
+      <svg width="76" height="76" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="76" height="76" rx="14" fill="#151B1C" stroke="#222C2E" stroke-width="1.5"/>
+        <g transform="translate(8, 8)">
+          <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cover-title">
+      Olivario
+      <span>SOFTWARE</span>
+    </div>
+
+    <p class="cover-sub">
+      Manual de Diretrizes de Marca, Psicologia Cromática, Sistema de Design e Normas Técnicas de Aplicação.
+    </p>
+    <div class="cover-rule"></div>
+
+    <div class="cover-palette-strip">
+      <div class="cps-chip" style="background:#0E1213;color:#95A3A6;width:30mm">#0E1213</div>
+      <div class="cps-chip" style="background:#151B1C;color:#95A3A6;width:28mm">#151B1C</div>
+      <div class="cps-chip" style="background:#38A39D;color:#081312;font-weight:600;width:34mm">#38A39D</div>
+      <div class="cps-chip" style="background:#1E4D4B;color:#F2F5F5;width:28mm">#1E4D4B</div>
+      <div class="cps-chip" style="background:#F2F5F5;color:#0E1213;width:28mm">#F2F5F5</div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div>
+      <div class="cb-lbl">Domínio Oficial</div>
+      <div class="cb-val">olivario.com.br</div>
+    </div>
+    <div>
+      <div class="cb-lbl">Fundador & Liderança</div>
+      <div class="cb-val">Mário Fernandes</div>
+    </div>
+    <div>
+      <div class="cb-lbl">Sistema Visual</div>
+      <div class="cb-val">Executive Carbon · v2.0</div>
+    </div>
+    <div>
+      <div class="cb-lbl">Vigência</div>
+      <div class="cb-val">2026 / 2027</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 2 — 01. VISÃO GERAL, DNA & POSICIONAMENTO EMOCIONAL
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner" style="padding-top:14mm">
+    <div class="sec-hd" style="margin-bottom:3.8mm;padding-bottom:2.8mm">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Visão Geral, DNA &amp; Posicionamento Emocional</h2>
+    </div>
+
+    <p class="lead" style="margin-bottom:3.8mm;font-size:9.3pt;line-height:1.52">
+      A <strong>Olivario Software</strong> desenvolve sistemas sob medida, automações de processos e soluções em Inteligência Artificial para empresas que exigem confiabilidade técnica e retorno mensurável. A Edição 2.0 refina a presença da marca para um padrão executivo, limpo e orientado à clareza de negócios.
+    </p>
+
+    <h3 class="sub" style="margin-top:2mm;margin-bottom:2.2mm">Origem do Nome &amp; Dualidade da Marca</h3>
+    <div class="g2" style="gap:3.5mm">
+      <div class="card" style="padding:3.4mm 4.2mm">
+        <span class="eyebrow-sm">Pilar Orgânico</span>
+        <h4 style="margin-top:1mm;margin-bottom:1.2mm;font-size:9.5pt">A Oliva (Oliveira)</h4>
+        <p style="font-size:8.4pt;line-height:1.45">Símbolo milenar de longevidade, raízes profundas e resiliência. Na engenharia da Olivario, traduz-se em arquiteturas estáveis, código sustentável e sistemas feitos para sustentar a expansão do cliente por anos.</p>
+      </div>
+      <div class="card" style="padding:3.4mm 4.2mm">
+        <span class="eyebrow-sm">Pilar Humano</span>
+        <h4 style="margin-top:1mm;margin-bottom:1.2mm;font-size:9.5pt">A Assinatura (Mário)</h4>
+        <p style="font-size:8.4pt;line-height:1.45">Representa o comprometimento pessoal, a liderança técnica direta e a responsabilidade transparente do fundador Mário Fernandes — sem burocracia de grandes agências, falando a língua de quem decide.</p>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:3.6mm;margin-bottom:2.2mm">Missão, Visão e Pilares Institucionais</h3>
+    <div class="g3" style="gap:3.5mm">
+      <div class="card-white" style="padding:3.4mm 4mm">
+        <h4 style="font-size:9.4pt;margin-bottom:1.2mm">Missão</h4>
+        <p style="font-size:8.3pt;line-height:1.45">Transformar processos complexos em rotinas simples, seguras e eficientes com engenharia sob medida, automação e IA aplicada.</p>
+      </div>
+      <div class="card-white" style="padding:3.4mm 4mm">
+        <h4 style="font-size:9.4pt;margin-bottom:1.2mm">Visão</h4>
+        <p style="font-size:8.3pt;line-height:1.45">Ser a parceira tecnológica de confiança para empresas que modernizam vendas e operações com pragmatismo e resultados reais.</p>
+      </div>
+      <div class="card-white" style="padding:3.4mm 4mm">
+        <h4 style="font-size:9.4pt;margin-bottom:1.2mm">Valores</h4>
+        <ul style="gap:1mm">
+          <li style="font-size:8.3pt">Solidez de engenharia</li>
+          <li style="font-size:8.3pt">Clareza e transparência</li>
+          <li style="font-size:8.3pt">Inovação orientada a ROI</li>
+          <li style="font-size:8.3pt">Compromisso de longo prazo</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:3.6mm;margin-bottom:2mm">Estratégia Emocional no Atendimento B2B</h3>
+    <p style="font-size:8.4pt;color:#4D5C5F;margin-bottom:2.8mm;line-height:1.45">
+      Cada decisão estética — do fundo carbono silencioso ao verde-petróleo mineral e aos cantos de precisão contida — responde diretamente às quatro expectativas emocionais do decisor corporativo:
+    </p>
+    <div class="g2" style="gap:3mm">
+      <div class="card" style="padding:3mm 4mm">
+        <h4 style="color:#1E4D4B;font-size:9pt;margin-bottom:1mm">1. Segurança contra Risco Técnico</h4>
+        <p style="font-size:8.2pt;line-height:1.42">Substitui o visual "startup neon" por uma atmosfera de engenharia madura, reduzindo o receio de soluções frágeis.</p>
+      </div>
+      <div class="card" style="padding:3mm 4mm">
+        <h4 style="color:#1E4D4B;font-size:9pt;margin-bottom:1mm">2. Clareza e Sensação de Controle</h4>
+        <p style="font-size:8.2pt;line-height:1.42">Hierarquia limpa, respiro generoso e bordas de 1px transformam o caos operacional em ordem e previsibilidade.</p>
+      </div>
+      <div class="card" style="padding:3mm 4mm">
+        <h4 style="color:#1E4D4B;font-size:9pt;margin-bottom:1mm">3. Pragmatismo sem Hype de IA</h4>
+        <p style="font-size:8.2pt;line-height:1.42">Evita efeitos futuristas e exageros; comunica tecnologia sólida focada em retorno financeiro e ganho de tempo real.</p>
+      </div>
+      <div class="card" style="padding:3mm 4mm">
+        <h4 style="color:#1E4D4B;font-size:9pt;margin-bottom:1mm">4. Proximidade Executiva</h4>
+        <p style="font-size:8.2pt;line-height:1.42">A curvatura orgânica do símbolo e o tom de voz direto humanizam a técnica e reforçam o atendimento consultivo.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:3.5mm;padding:3mm 4.2mm;font-size:8.4pt;line-height:1.45">
+      <strong>Tom de Voz da Marca:</strong> Confiante, técnico, preciso e acessível. Falamos com a autoridade de engenheiros que dominam a arquitetura, na linguagem clara de parceiros estratégicos focados no negócio do cliente.
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">02 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 3 — 02. ANATOMIA DO LOGOTIPO & CONSTRUÇÃO GEOMÉTRICA
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="sec-hd">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Anatomia do Símbolo &amp; Wordmark</h2>
+    </div>
+
+    <p class="lead">
+      A marca Olivario v2.0 abandona gradientes complexos, sombras e elementos dispersos em favor de uma <strong>construção geométrica pura de dois vetores</strong>. O resultado é um símbolo atemporal, imediatamente reconhecível de 16 px (favicon) a grandes formatos, com integridade total em aplicações monocromáticas.
+    </p>
+
+    <!-- Geometric Construction Blueprint -->
+    <div class="card-dark" style="padding:6mm 7mm;margin-bottom:5.5mm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4mm">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:7.5pt;color:#38A39D;letter-spacing:0.08em">DIAGRAMA DE CONSTRUÇÃO · MALHA 64×64 UNIDADES</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:7.5pt;color:#7A8B8E">ARCO 270° + FOLHA 45°</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.45fr;gap:8mm;align-items:center">
+        <!-- Blueprint SVG of Symbol -->
+        <div style="display:flex;justify-content:center">
+          <svg width="165" height="165" viewBox="0 0 120 120" fill="none">
+            <!-- Construction grid -->
+            <rect x="10" y="10" width="100" height="100" stroke="#222C2E" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <line x1="60" y1="6" x2="60" y2="114" stroke="#222C2E" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <line x1="6" y1="60" x2="114" y2="60" stroke="#222C2E" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <!-- 45 deg diagonal -->
+            <line x1="60" y1="60" x2="104" y2="16" stroke="#38A39D" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.75"/>
+            <!-- Outer bounding circle -->
+            <circle cx="60" cy="60" r="36" stroke="#2D3C3F" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <!-- Actual symbol scaled to r=36 -->
+            <path d="M 60 24 A 36 36 0 1 0 96 60" stroke="#F2F5F5" stroke-width="7.7" stroke-linecap="round"/>
+            <path d="M 65.1 54.9 C 65.1 36 77.1 24 96 24 C 96 42.9 84 54.9 65.1 54.9 Z" fill="#38A39D"/>
+            <!-- Dimension callouts -->
+            <circle cx="60" cy="60" r="2" fill="#38A39D"/>
+            <text x="14" y="19" fill="#7A8B8E" font-family="JetBrains Mono, monospace" font-size="6">r = 21u</text>
+            <text x="80" y="15" fill="#38A39D" font-family="JetBrains Mono, monospace" font-size="6">45°</text>
+            <text x="13" y="106" fill="#7A8B8E" font-family="JetBrains Mono, monospace" font-size="6">traço = 4.5u</text>
+          </svg>
+        </div>
+
+        <!-- Horizontal Lockup Display -->
+        <div style="border-left:1px solid #222C2E;padding-left:7mm">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:7pt;color:#7A8B8E;margin-bottom:4mm">ASSINATURA PRINCIPAL HORIZONTAL</div>
+          <svg width="265" height="72" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(8, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+            <text x="88" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.1" fill="#F2F5F5">Olivario</text>
+            <text x="90" y="73" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11.5" letter-spacing="4.6" fill="#38A39D">SOFTWARE</text>
+          </svg>
+          <p style="font-size:8.2pt;color:#95A3A6;margin-top:3mm;line-height:1.5">
+            O wordmark utiliza <strong style="color:#F2F5F5">Manrope Bold (700)</strong> em caixa mista para equilibrar modernidade e acolhimento, acompanhado pelo descritor <strong style="color:#38A39D">SOFTWARE</strong> em <strong style="color:#F2F5F5">JetBrains Mono</strong> com entrelinha e tracking ampliado.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Significado dos Elementos Construtivos</h3>
+    <div class="g3">
+      <div class="card">
+        <span class="eyebrow-sm">Elemento 01</span>
+        <h4 style="margin-top:1.5mm">Arco Estrutural ("O")</h4>
+        <p>Um arco contínuo de 270° com terminações arredondadas precisas. Forma a inicial da marca e representa integridade sistêmica, estabilidade arquitetural e continuidade operacional.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow-sm">Elemento 02</span>
+        <h4 style="margin-top:1.5mm">Folha Ascendente (45°)</h4>
+        <p>Inscrita no quadrante superior direito aberto do arco, a folha simétrica da oliveira aponta diagonalmente para cima e para a direita — vetor clássico de evolução, crescimento e ROI.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow-sm">Elemento 03</span>
+        <h4 style="margin-top:1.5mm">Espaço Negativo Calibrado</h4>
+        <p>O vão de respiro entre as pontas do arco e a folha garante que as formas nunca se fundam em reduções extremas, assegurando nitidez absoluta em favicons, carimbos e bordados.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Evolução da Marca (v1.0 → v2.0)</h3>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th style="width:24%">Aspecto</th>
+          <th style="width:36%">Edição 1.0 (Descontinuada)</th>
+          <th style="width:40%">Edição 2.0 (Vigente)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Símbolo</strong></td>
+          <td>Anel + folha com 2 gradientes, nervura pontilhada e 3 nós coloridos</td>
+          <td><strong>Arco 270° + Folha 45° flat</strong> — 2 vetores limpos, 100% escaláveis</td>
+        </tr>
+        <tr>
+          <td><strong>Wordmark</strong></td>
+          <td>Caixa alta pesada (<code>OLIVARIO.</code>) com ponto neon</td>
+          <td><strong>Caixa mista refinada (<code>Olivario</code>)</strong> em Manrope + descritor técnico</td>
+        </tr>
+        <tr>
+          <td><strong>Atmosfera</strong></td>
+          <td>Obsidian Navy + Verde/Limão Neon + Azul Elétrico</td>
+          <td><strong>Executive Carbon + Verde-Petróleo Mineral</strong> — sobriedade B2B</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">03 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 4 — 03. VERSÕES OFICIAIS DO LOGOTIPO
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="sec-hd">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Versões Oficiais do Logotipo</h2>
+    </div>
+
+    <p class="lead">
+      A família de assinaturas da Olivario Software cobre todos os cenários digitais e impressos. Em fundos claros, o tom de destaque da folha e do descritor ajusta-se automaticamente para <strong>Petróleo Profundo (#257A75)</strong>, assegurando contraste WCAG AA superior a 5:1.
+    </p>
+
+    <div class="g2" style="gap:4.5mm">
+      <!-- 1. Horizontal Dark -->
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#0E1213">
+          <svg width="215" height="58" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.1" fill="#F2F5F5">Olivario</text>
+            <text x="94" y="73" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11.5" letter-spacing="4.6" fill="#38A39D">SOFTWARE</text>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>Horizontal Dark (Principal)</strong>
+          <span>Web · UI Dark · Capas</span>
+        </div>
+      </div>
+
+      <!-- 2. Horizontal Light -->
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#FFFFFF">
+          <svg width="215" height="58" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#0E1213" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#257A75"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.1" fill="#0E1213">Olivario</text>
+            <text x="94" y="73" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11.5" letter-spacing="4.6" fill="#257A75">SOFTWARE</text>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>Horizontal Light</strong>
+          <span>Propostas · Contratos · Docs</span>
+        </div>
+      </div>
+
+      <!-- 3. Vertical Dark -->
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#0E1213;height:41mm">
+          <svg width="132" height="105" viewBox="0 0 240 190" fill="none">
+            <g transform="translate(80, 18) scale(1.25)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+            <text x="120" y="136" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="34" letter-spacing="-1" fill="#F2F5F5">Olivario</text>
+            <text x="122" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11" letter-spacing="4.5" fill="#38A39D">SOFTWARE</text>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>Vertical Dark</strong>
+          <span>Redes Sociais · Banners</span>
+        </div>
+      </div>
+
+      <!-- 4. Vertical Light -->
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#F8FAFA;height:41mm">
+          <svg width="132" height="105" viewBox="0 0 240 190" fill="none">
+            <g transform="translate(80, 18) scale(1.25)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#0E1213" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#257A75"/>
+            </g>
+            <text x="120" y="136" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="34" letter-spacing="-1" fill="#0E1213">Olivario</text>
+            <text x="122" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11" letter-spacing="4.5" fill="#257A75">SOFTWARE</text>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>Vertical Light</strong>
+          <span>Papelaria · Espaços Quadrados</span>
+        </div>
+      </div>
+
+      <!-- 5. App Icon & Favicon -->
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#151B1C;gap:14px">
+          <svg width="68" height="68" viewBox="0 0 80 80" fill="none">
+            <rect x="2" y="2" width="76" height="76" rx="14" fill="#0E1213" stroke="#222C2E" stroke-width="1.5"/>
+            <g transform="translate(8, 8)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+          </svg>
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="12" fill="#0E1213" stroke="#222C2E" stroke-width="1.5"/>
+            <g transform="translate(4, 4) scale(0.875)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="5.4" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+          </svg>
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="12" fill="#0E1213"/>
+            <g transform="translate(4, 4) scale(0.875)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="5.8" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>App Icon &amp; Favicon</strong>
+          <span>Avatares · Abas · PWA</span>
+        </div>
+      </div>
+
+      <!-- 6. Wordmark Compacto (UI Nav) -->
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#0E1213">
+          <svg width="180" height="44" viewBox="0 0 215 52" fill="none">
+            <g transform="translate(6, 4) scale(0.68)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+            <text x="60" y="34" font-family="Manrope, sans-serif" font-weight="700" font-size="28" letter-spacing="-0.8" fill="#F2F5F5">Olivario</text>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>Assinatura Compacta (UI)</strong>
+          <span>Headers Mobile · Menus</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Versões Monocromáticas (Impressão 1 Cor &amp; Gravação)</h3>
+    <div class="g2">
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#FFFFFF;height:28mm">
+          <svg width="190" height="50" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#000000"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.1" fill="#000000">Olivario</text>
+            <text x="94" y="73" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11.5" letter-spacing="4.6" fill="#000000">SOFTWARE</text>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>Monocromático Preto (100% K)</strong>
+          <span>Notas Fiscais · Carimbos</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-stage" style="background:#000000;height:28mm">
+          <svg width="190" height="50" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#FFFFFF"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.1" fill="#FFFFFF">Olivario</text>
+            <text x="94" y="73" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11.5" letter-spacing="4.6" fill="#FFFFFF">SOFTWARE</text>
+          </svg>
+        </div>
+        <div class="logo-cap">
+          <strong>Monocromático Negativo (Branco)</strong>
+          <span>Brindes · Fotos · Laser</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">04 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 5 — 04. ÁREA DE PROTEÇÃO, PROPORÇÕES & REDUÇÃO MÍNIMA
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="sec-hd">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Construção Técnica &amp; Regras de Aplicação</h2>
+    </div>
+
+    <p class="lead">
+      O respeito rigoroso à área de respiro e aos limites mínimos de redução preserva a autoridade visual da Olivario em qualquer suporte — de interfaces de software de alta densidade a apresentações executivas e papelaria.
+    </p>
+
+    <h3 class="sub">Área de Proteção (Margem de Não-Interferência)</h3>
+    <div class="card-white" style="padding:6mm;display:flex;flex-direction:column;align-items:center;margin-bottom:5mm">
+      <svg width="450" height="150" viewBox="0 0 460 154" fill="none">
+        <!-- Outer clearspace rectangle -->
+        <rect x="24" y="14" width="412" height="126" rx="4" fill="#F1F8F7" stroke="#257A75" stroke-width="1" stroke-dasharray="4 3"/>
+        <!-- Inner logo box -->
+        <rect x="64" y="42" width="332" height="70" fill="#FFFFFF" stroke="#B7CECC" stroke-width="0.9"/>
+
+        <!-- Dimension guides -->
+        <!-- Top X -->
+        <line x1="230" y1="14" x2="230" y2="42" stroke="#257A75" stroke-width="1"/>
+        <text x="235" y="31" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#257A75">1.5X</text>
+        <!-- Bottom X -->
+        <line x1="230" y1="112" x2="230" y2="140" stroke="#257A75" stroke-width="1"/>
+        <text x="235" y="130" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#257A75">1.5X</text>
+        <!-- Left X -->
+        <line x1="24" y1="77" x2="64" y2="77" stroke="#257A75" stroke-width="1"/>
+        <text x="31" y="72" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#257A75">1.5X</text>
+        <!-- Right X -->
+        <line x1="396" y1="77" x2="436" y2="77" stroke="#257A75" stroke-width="1"/>
+        <text x="404" y="72" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#257A75">1.5X</text>
+
+        <!-- Logo inside (centered inside x=64..396 => center 230) -->
+        <g transform="translate(132, 42) scale(0.76)">
+          <g transform="translate(12, 16)">
+            <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#0E1213" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#257A75"/>
+          </g>
+          <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.1" fill="#0E1213">Olivario</text>
+          <text x="94" y="73" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11.5" letter-spacing="4.6" fill="#257A75">SOFTWARE</text>
+        </g>
+
+        <!-- X module callout on letter "O" -->
+        <line x1="201" y1="62" x2="201" y2="83" stroke="#DC2626" stroke-width="1.2"/>
+        <text x="191" y="75" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#DC2626">X</text>
+      </svg>
+      <p style="font-size:8.3pt;color:#4D5C5F;text-align:center;margin-top:2mm;max-width:145mm">
+        O módulo <strong>X</strong> corresponde à altura da letra maiúscula <strong>"O"</strong> do wordmark. Mantenha sempre o perímetro mínimo de <strong>1.5X</strong> livre de textos, bordas, botões ou outros logotipos.
+      </p>
+    </div>
+
+    <h3 class="sub">Dimensões Mínimas de Reprodução</h3>
+    <table class="tbl" style="margin-bottom:5.5mm">
+      <thead>
+        <tr>
+          <th style="width:36%">Versão do Logotipo</th>
+          <th style="width:24%">Mínimo Digital</th>
+          <th style="width:20%">Mínimo Impresso</th>
+          <th style="width:20%">Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Horizontal Completo</strong> (com "SOFTWARE")</td>
+          <td><code>132 px</code> de largura</td>
+          <td><code>30 mm</code> de largura</td>
+          <td>Uso padrão desktop/docs</td>
+        </tr>
+        <tr>
+          <td><strong>Assinatura Compacta</strong> (sem "SOFTWARE")</td>
+          <td><code>96 px</code> de largura</td>
+          <td><code>22 mm</code> de largura</td>
+          <td>Headers mobile e navbars</td>
+        </tr>
+        <tr>
+          <td><strong>Vertical Empilhado</strong></td>
+          <td><code>84 px</code> de largura</td>
+          <td><code>22 mm</code> de largura</td>
+          <td>Avatares / banners</td>
+        </tr>
+        <tr>
+          <td><strong>Símbolo Isolado / App Icon</strong></td>
+          <td><code>24 × 24 px</code> (Favicon 16 px)</td>
+          <td><code>7 × 7 mm</code></td>
+          <td>Traço reforçado em 16 px</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Regras de Alinhamento &amp; Aplicação sobre Fundos</h3>
+    <div class="g2">
+      <div class="card">
+        <h4>Proporção Travada</h4>
+        <p>A distância e a escala entre o símbolo, o nome <em>Olivario</em> e o descritor <em>SOFTWARE</em> são fixas. Nunca redimensione apenas um dos elementos separadamente — utilize sempre os arquivos vetoriais oficiais em <code>docs/logos/</code>.</p>
+      </div>
+      <div class="card">
+        <h4>Critério de Contraste de Fundo</h4>
+        <p>Em superfícies escuras (luminância &lt; 25%), utilize exclusivamente a versão <strong>Dark</strong> ou <strong>Mono Branco</strong>. Em fundos claros (luminância &gt; 75%), utilize a versão <strong>Light</strong> ou <strong>Mono Preto</strong>. Evite fundos médios sem máscara de contraste.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">05 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 6 — 05. SISTEMA CROMÁTICO OFICIAL (PALETA PETRÓLEO & RAZÃO)
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="sec-hd">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Sistema Cromático Oficial (Petróleo &amp; Razão)</h2>
+    </div>
+
+    <p class="lead">
+      A paleta v2.0 substitui cores neon por uma arquitetura cromática contida e de alto contraste. O <strong>Verde-Petróleo Mineral (#38A39D)</strong> equilibra a racionalidade confiável do azul com a ideia de crescimento e saúde financeira do verde, ancorado sobre superfícies neutras em <strong>Carbono (#0E1213)</strong>.
+    </p>
+
+    <h3 class="sub" style="margin-top:1mm">Cores Primárias &amp; Superfícies (Digital / Dark Executive)</h3>
+    <div class="g3" style="margin-bottom:4.5mm">
+      <!-- Carbono -->
+      <div class="swatch-card">
+        <div class="swatch-top" style="background:#0E1213">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:7pt;color:#95A3A6">BASE DARK</span>
+          <span class="swatch-wcag" style="background:#151B1C;color:#F2F5F5">AAA 17.4:1</span>
+        </div>
+        <div class="swatch-body">
+          <div class="swatch-title">Carbono Primário</div>
+          <div class="swatch-meta">
+            HEX: #0E1213<br/>
+            RGB: 14, 18, 19<br/>
+            CMYK: 75, 65, 63, 86<br/>
+            Pantone: Black 6 C / 433 C
+          </div>
+        </div>
+      </div>
+
+      <!-- Superfície -->
+      <div class="swatch-card">
+        <div class="swatch-top" style="background:#151B1C">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:7pt;color:#95A3A6">ELEVAÇÃO</span>
+          <span class="swatch-wcag" style="background:#0E1213;color:#F2F5F5">UI CARD</span>
+        </div>
+        <div class="swatch-body">
+          <div class="swatch-title">Superfície Mineral</div>
+          <div class="swatch-meta">
+            HEX: #151B1C<br/>
+            RGB: 21, 27, 28<br/>
+            CMYK: 76, 63, 60, 77<br/>
+            Pantone: 447 C
+          </div>
+        </div>
+      </div>
+
+      <!-- Petróleo -->
+      <div class="swatch-card">
+        <div class="swatch-top" style="background:#38A39D">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:7pt;color:#081312;font-weight:600">ASSINATURA</span>
+          <span class="swatch-wcag" style="background:#081312;color:#F2F5F5">AA 6.6:1</span>
+        </div>
+        <div class="swatch-body">
+          <div class="swatch-title">Verde-Petróleo Mineral</div>
+          <div class="swatch-meta">
+            HEX: #38A39D<br/>
+            RGB: 56, 163, 157<br/>
+            CMYK: 73, 11, 38, 0<br/>
+            Pantone: 7473 C / 3262 C
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:2mm">Cores de Suporte, Light Mode &amp; Tipografia</h3>
+    <div class="g4" style="margin-bottom:5mm">
+      <!-- Petróleo Profundo -->
+      <div class="swatch-card">
+        <div class="swatch-top" style="background:#257A75;height:16mm">
+          <span class="swatch-wcag" style="background:#FFFFFF;color:#1E4D4B">AA 5.0:1</span>
+        </div>
+        <div class="swatch-body" style="padding:2.5mm 3mm">
+          <div class="swatch-title" style="font-size:8.4pt">Petróleo Light</div>
+          <div class="swatch-meta" style="font-size:6.8pt">
+            HEX: #257A75<br/>
+            RGB: 37, 122, 117<br/>
+            CMYK: 83, 28, 49, 12
+          </div>
+        </div>
+      </div>
+
+      <!-- Petróleo Escuro -->
+      <div class="swatch-card">
+        <div class="swatch-top" style="background:#1E4D4B;height:16mm">
+          <span class="swatch-wcag" style="background:#FFFFFF;color:#1E4D4B">AAA 9.3:1</span>
+        </div>
+        <div class="swatch-body" style="padding:2.5mm 3mm">
+          <div class="swatch-title" style="font-size:8.4pt">Petróleo Profundo</div>
+          <div class="swatch-meta" style="font-size:6.8pt">
+            HEX: #1E4D4B<br/>
+            RGB: 30, 77, 75<br/>
+            CMYK: 87, 45, 57, 36
+          </div>
+        </div>
+      </div>
+
+      <!-- Borda & Ardósia -->
+      <div class="swatch-card">
+        <div class="swatch-top" style="background:#222C2E;height:16mm">
+          <span class="swatch-wcag" style="background:#0E1213;color:#95A3A6">BORDER 1PX</span>
+        </div>
+        <div class="swatch-body" style="padding:2.5mm 3mm">
+          <div class="swatch-title" style="font-size:8.4pt">Borda Mineral</div>
+          <div class="swatch-meta" style="font-size:6.8pt">
+            HEX: #222C2E<br/>
+            Texto Muted: #95A3A6<br/>
+            Badge Bg: #132626
+          </div>
+        </div>
+      </div>
+
+      <!-- Branco Gelo -->
+      <div class="swatch-card">
+        <div class="swatch-top" style="background:#F2F5F5;height:16mm;border-bottom:1px solid #E2E8E9">
+          <span class="swatch-wcag" style="background:#0E1213;color:#F2F5F5">TEXTO DARK</span>
+        </div>
+        <div class="swatch-body" style="padding:2.5mm 3mm">
+          <div class="swatch-title" style="font-size:8.4pt">Branco Gelo</div>
+          <div class="swatch-meta" style="font-size:6.8pt">
+            HEX: #F2F5F5<br/>
+            Papel Docs: #F8FAFA<br/>
+            Pantone: Cool Gray 1 C
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:2mm">Proporção de Uso — Regra 70 / 20 / 10</h3>
+    <div style="display:flex;height:9mm;border-radius:6px;overflow:hidden;border:1px solid #DCE4E6;margin-bottom:3.5mm">
+      <div style="width:70%;background:#0E1213;color:#F2F5F5;display:flex;align-items:center;padding-left:3.5mm;font-family:'JetBrains Mono',monospace;font-size:7.5pt">70% CARBONO (#0E1213) / BRANCO (DOCS)</div>
+      <div style="width:20%;background:#151B1C;color:#95A3A6;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:7.2pt;border-left:1px solid #222C2E">20% SUPERFÍCIE</div>
+      <div style="width:10%;background:#38A39D;color:#081312;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:7.2pt;font-weight:700">10%</div>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th style="width:25%">Papel Cromático</th>
+          <th style="width:20%">Tokens</th>
+          <th style="width:55%">Regra de Aplicação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Base Dominante (70%)</strong></td>
+          <td><code>#0E1213</code> / <code>#FFFFFF</code></td>
+          <td>Fundos de página, seções e respiro estrutural. Garante leitura descansada e sofisticação.</td>
+        </tr>
+        <tr>
+          <td><strong>Superfície &amp; Texto (20%)</strong></td>
+          <td><code>#151B1C</code> · <code>#F2F5F5</code> · <code>#95A3A6</code></td>
+          <td>Cards, painéis, divisórias de 1px (<code>#222C2E</code>) e hierarquia tipográfica sem ruído.</td>
+        </tr>
+        <tr>
+          <td><strong>Acento Cirúrgico (10%)</strong></td>
+          <td><code>#38A39D</code> / <code>#257A75</code></td>
+          <td>Reservado a CTAs primários, folha do símbolo, indicadores ativos e palavras-chave. Nunca usar como fundo de página inteira.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">06 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 7 — 06. TIPOGRAFIA INSTITUCIONAL
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner" style="padding-top:14mm">
+    <div class="sec-hd" style="margin-bottom:4mm;padding-bottom:2.8mm">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Tipografia Institucional</h2>
+    </div>
+
+    <p class="lead" style="margin-bottom:4mm;font-size:9.3pt;line-height:1.52">
+      A arquitetura tipográfica combina três famílias gratuitas (Google Fonts) de altíssima legibilidade: <strong>Manrope</strong> para presença executiva nos títulos, <strong>Inter</strong> para fluidez em interface e leitura longa, e <strong>JetBrains Mono</strong> para precisão técnica em rótulos, métricas e código.
+    </p>
+
+    <!-- Font Specimen 1: Manrope -->
+    <div class="card-white" style="margin-bottom:3.2mm;padding:3.6mm 5mm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5mm">
+        <span class="eyebrow-sm">Display &amp; Títulos · Tracking -0.025em</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:7.3pt;color:#637376">Manrope · 600 / 700 / 800</span>
+      </div>
+      <div style="font-family:'Manrope',sans-serif;font-size:17.5pt;font-weight:700;letter-spacing:-0.025em;color:#0E1213;line-height:1.18">
+        Tecnologia e IA sob medida para operações exigentes.
+      </div>
+      <div style="font-family:'Manrope',sans-serif;font-size:8.6pt;color:#526366;margin-top:1.5mm;letter-spacing:0.02em">
+        ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789
+      </div>
+    </div>
+
+    <!-- Font Specimen 2: Inter -->
+    <div class="card-white" style="margin-bottom:3.2mm;padding:3.6mm 5mm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5mm">
+        <span class="eyebrow-sm">Corpo de Texto &amp; Interface · Line-Height 1.6</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:7.3pt;color:#637376">Inter · 400 / 500 / 600</span>
+      </div>
+      <div style="font-family:'Inter',sans-serif;font-size:9.8pt;color:#273234;line-height:1.52">
+        Projetada especificamente para leitura prolongada em telas de alta resolução e documentos corporativos. Mantém excelente equilíbrio de altura-x em parágrafos, tabelas, menus e formulários.
+      </div>
+      <div style="font-family:'Inter',sans-serif;font-size:8.3pt;color:#637376;margin-top:1.5mm">
+        Regular 400 · <strong>Medium 500</strong> · <strong>SemiBold 600</strong> — 0123456789 (Algarismos tabulares em métricas)
+      </div>
+    </div>
+
+    <!-- Font Specimen 3: JetBrains Mono -->
+    <div class="card-dark" style="margin-bottom:4mm;padding:3.8mm 5mm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2mm">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:7.3pt;color:#38A39D;letter-spacing:0.08em">TÉCNICA, TAGS, MÉTRICAS &amp; CÓDIGO</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:7.3pt;color:#7A8B8E">JetBrains Mono · 400 / 500</span>
+      </div>
+      <pre style="font-family:'JetBrains Mono',monospace;font-size:8.2pt;line-height:1.52;color:#D6E2E2;margin:0"><span style="color:#6D8083">// Olivario Software — Arquitetura &amp; Automação v2.0</span>
+<span style="color:#38A39D">const</span> operation = <span style="color:#38A39D">await</span> olivario.connect({
+  domain: <span style="color:#9EDCD8">"olivario.com.br"</span>,
+  stack: [<span style="color:#9EDCD8">"Custom Systems"</span>, <span style="color:#9EDCD8">"AI Agents"</span>, <span style="color:#9EDCD8">"Integrations"</span>],
+  reliability: <span style="color:#F2F5F5">"enterprise"</span>
+});</pre>
+    </div>
+
+    <h3 class="sub" style="margin-top:0.5mm;margin-bottom:2.2mm">Escala Tipográfica Oficial (Web &amp; Documentos)</h3>
+    <table class="tbl" style="font-size:8.2pt">
+      <thead>
+        <tr>
+          <th style="width:24%;padding:2.3mm 3.2mm">Nível Hierárquico</th>
+          <th style="width:17%;padding:2.3mm 3.2mm">Família</th>
+          <th style="width:18%;padding:2.3mm 3.2mm">Digital (Web)</th>
+          <th style="width:17%;padding:2.3mm 3.2mm">Impresso / PDF</th>
+          <th style="width:24%;padding:2.3mm 3.2mm">Peso &amp; Tracking</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:2.2mm 3.2mm"><strong>Hero / Display (H1)</strong></td>
+          <td style="padding:2.2mm 3.2mm">Manrope</td>
+          <td style="padding:2.2mm 3.2mm"><code>40 – 56 px</code></td>
+          <td style="padding:2.2mm 3.2mm"><code>24 – 30 pt</code></td>
+          <td style="padding:2.2mm 3.2mm">Bold 700 · <code>-0.03em</code></td>
+        </tr>
+        <tr>
+          <td style="padding:2.2mm 3.2mm"><strong>Título de Seção (H2)</strong></td>
+          <td style="padding:2.2mm 3.2mm">Manrope</td>
+          <td style="padding:2.2mm 3.2mm"><code>30 – 36 px</code></td>
+          <td style="padding:2.2mm 3.2mm"><code>16 – 18 pt</code></td>
+          <td style="padding:2.2mm 3.2mm">Bold 700 · <code>-0.025em</code></td>
+        </tr>
+        <tr>
+          <td style="padding:2.2mm 3.2mm"><strong>Subtítulo / Card (H3)</strong></td>
+          <td style="padding:2.2mm 3.2mm">Manrope</td>
+          <td style="padding:2.2mm 3.2mm"><code>18 – 20 px</code></td>
+          <td style="padding:2.2mm 3.2mm"><code>11 – 12 pt</code></td>
+          <td style="padding:2.2mm 3.2mm">SemiBold 600 · <code>-0.015em</code></td>
+        </tr>
+        <tr>
+          <td style="padding:2.2mm 3.2mm"><strong>Corpo (Body)</strong></td>
+          <td style="padding:2.2mm 3.2mm">Inter</td>
+          <td style="padding:2.2mm 3.2mm"><code>15 – 16 px</code></td>
+          <td style="padding:2.2mm 3.2mm"><code>9.5 – 10.5 pt</code></td>
+          <td style="padding:2.2mm 3.2mm">Regular 400 · <code>0em</code></td>
+        </tr>
+        <tr>
+          <td style="padding:2.2mm 3.2mm"><strong>Botões &amp; Nav</strong></td>
+          <td style="padding:2.2mm 3.2mm">Inter</td>
+          <td style="padding:2.2mm 3.2mm"><code>14 px</code></td>
+          <td style="padding:2.2mm 3.2mm"><code>9 pt</code></td>
+          <td style="padding:2.2mm 3.2mm">Medium/SemiBold · <code>0em</code></td>
+        </tr>
+        <tr>
+          <td style="padding:2.2mm 3.2mm"><strong>Badges / Eyebrows</strong></td>
+          <td style="padding:2.2mm 3.2mm">JetBrains Mono</td>
+          <td style="padding:2.2mm 3.2mm"><code>11 – 12 px</code></td>
+          <td style="padding:2.2mm 3.2mm"><code>7.5 – 8 pt</code></td>
+          <td style="padding:2.2mm 3.2mm">Medium 500 · <code>+0.06em</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">07 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 8 — 07. GEOMETRIA, TRAÇOS & DESIGN SYSTEM (PRECISÃO CONTIDA)
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="sec-hd">
+      <span class="sec-num">07</span>
+      <h2 class="sec-title">Linguagem de Interface, Geometria &amp; Traços</h2>
+    </div>
+
+    <p class="lead">
+      A Olivario adota o princípio de <strong>Precisão Contida</strong>: formas arquitetônicas com arredondamento calibrado, bordas finas de 1px e ausência total de brilhos neon ou sombras pesadas. O contraste entre os contêineres firmes e a curvatura orgânica do símbolo cria um equilíbrio único entre rigor técnico e proximidade humana.
+    </p>
+
+    <h3 class="sub" style="margin-top:1mm">Escala Oficial de Raios de Borda (Border Radius)</h3>
+    <div class="g4" style="margin-bottom:5mm">
+      <div class="card" style="text-align:center;padding:3.8mm 3mm">
+        <div style="width:14mm;height:14mm;margin:0 auto 2.5mm;background:#0E1213;border:1.5px solid #38A39D;border-radius:4px"></div>
+        <h4 style="font-size:9pt;margin-bottom:0.8mm">4 px · Tags</h4>
+        <p style="font-size:7.6pt">Badges técnicas, chips e status. Proibido uso de pílulas (<code>999px</code>).</p>
+      </div>
+      <div class="card" style="text-align:center;padding:3.8mm 3mm">
+        <div style="width:14mm;height:14mm;margin:0 auto 2.5mm;background:#0E1213;border:1.5px solid #38A39D;border-radius:6px"></div>
+        <h4 style="font-size:9pt;margin-bottom:0.8mm">6 px · Controles</h4>
+        <p style="font-size:7.6pt">Botões primários, secundários, inputs e caixas de ícones.</p>
+      </div>
+      <div class="card" style="text-align:center;padding:3.8mm 3mm">
+        <div style="width:14mm;height:14mm;margin:0 auto 2.5mm;background:#0E1213;border:1.5px solid #38A39D;border-radius:10px"></div>
+        <h4 style="font-size:9pt;margin-bottom:0.8mm">10 px · Cards</h4>
+        <p style="font-size:7.6pt">Painéis de conteúdo, cards de solução e blocos estruturais.</p>
+      </div>
+      <div class="card" style="text-align:center;padding:3.8mm 3mm">
+        <div style="width:14mm;height:14mm;margin:0 auto 2.5mm;background:#0E1213;border:1.5px solid #38A39D;border-radius:12px"></div>
+        <h4 style="font-size:9pt;margin-bottom:0.8mm">12 px · Máximo</h4>
+        <p style="font-size:7.6pt">Limite superior para modais e grandes contêineres. Sem <code>24px</code>.</p>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:2mm">Componentes de Referência (Dark Executive UI)</h3>
+    <div class="card-dark" style="padding:5.5mm 6mm;margin-bottom:5mm">
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:6mm;align-items:start">
+        <!-- Buttons, badges, inputs -->
+        <div style="display:flex;flex-direction:column;gap:4mm">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:6.8pt;color:#7A8B8E;margin-bottom:2mm">BADGES &amp; ETIQUETAS (RADIUS 4PX)</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:7.5pt;color:#38A39D;background:#132626;border:1px solid #214544;padding:3px 8px;border-radius:4px">● IA APLICADA</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:7.5pt;color:#95A3A6;background:#151B1C;border:1px solid #222C2E;padding:3px 8px;border-radius:4px">SOB MEDIDA</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:6.8pt;color:#7A8B8E;margin-bottom:2mm">BOTÕES DE AÇÃO (RADIUS 6PX)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span style="background:#38A39D;color:#081312;font-size:8.4pt;font-weight:700;padding:7px 14px;border-radius:6px">Solicitar Diagnóstico →</span>
+              <span style="background:#151B1C;color:#F2F5F5;border:1px solid #263335;font-size:8.4pt;font-weight:500;padding:7px 14px;border-radius:6px">Ver Soluções</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:6.8pt;color:#7A8B8E;margin-bottom:2mm">CAMPO DE ENTRADA (BORDER 1PX · FOCUS PETRÓLEO)</div>
+            <div style="background:#0B0F10;border:1px solid #38A39D;border-radius:6px;padding:6.5px 10px;font-size:8.2pt;color:#F2F5F5;display:flex;justify-content:space-between">
+              <span>contato@empresa.com.br</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:7pt;color:#38A39D">ATIVO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Card -->
+        <div style="background:#151B1C;border:1px solid #222C2E;border-radius:10px;padding:4.5mm">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm">
+            <div style="width:28px;height:28px;border-radius:6px;background:#101516;border:1px solid #222C2E;display:flex;align-items:center;justify-content:center;color:#38A39D">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:7pt;color:#38A39D;background:#132626;border:1px solid #214544;padding:2px 6px;border-radius:4px">01 · CORE</span>
+          </div>
+          <div style="font-family:'Manrope',sans-serif;font-size:10pt;font-weight:700;color:#F2F5F5;margin-bottom:1.5mm">Card Padrão de Solução</div>
+          <div style="font-size:8pt;color:#95A3A6;line-height:1.5">
+            Fundo <code>#151B1C</code>, borda nítida <code>1px #222C2E</code> e hover silencioso para <code>#38A39D/50</code> — sem glow ou blur difuso.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:2mm">Diretrizes de Traços, Iconografia &amp; Superfícies</h3>
+    <div class="g3">
+      <div class="card">
+        <h4>Iconografia (1.75px)</h4>
+        <p>Biblioteca <strong>Lucide Icons</strong> com espessura fixa <code>strokeWidth={1.75}</code>, pontas arredondadas e cor única (<code>#38A39D</code> ou <code>#95A3A6</code>). Nunca misturar 3 cores neon de ícones na mesma seção.</p>
+      </div>
+      <div class="card">
+        <h4>Linhas &amp; Elevação</h4>
+        <p>Hierarquia construída por <strong>contraste de superfície e bordas 1px</strong>, nunca por sombras exageradas ou glows coloridos. Eliminação total de "blobs" de blur ao fundo.</p>
+      </div>
+      <div class="card">
+        <h4>Tokens Tailwind / CSS</h4>
+        <p><code>--bg-carbon: #0E1213</code><br/><code>--bg-surface: #151B1C</code><br/><code>--border-mineral: #222C2E</code><br/><code>--accent-petrol: #38A39D</code></p>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">08 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 9 — 08. USOS INCORRETOS & BOAS PRÁTICAS
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="sec-hd">
+      <span class="sec-num">08</span>
+      <h2 class="sec-title">Usos Incorretos &amp; Preservação da Marca</h2>
+    </div>
+
+    <p class="lead">
+      A consistência visual constrói confiança inconsciente. Para preservar o posicionamento limpo e profissional da Olivario Software, as alterações exemplificadas abaixo são terminantemente proibidas em qualquer peça digital ou impressa.
+    </p>
+
+    <div class="g3" style="gap:4mm;margin-bottom:5.5mm">
+      <!-- 1. Distorção -->
+      <div class="dont-card">
+        <div class="dont-stage">
+          <span class="dont-x">✕</span>
+          <svg width="150" height="36" viewBox="0 0 360 96" preserveAspectRatio="none" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#0E1213" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#257A75"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" fill="#0E1213">Olivario</text>
+          </svg>
+        </div>
+        <div class="dont-body">
+          <strong>Não distorcer proporções</strong>
+          <p>Jamais achate ou estique o símbolo ou wordmark. Redimensione sempre de forma proporcional.</p>
+        </div>
+      </div>
+
+      <!-- 2. Cores Neon / Não Oficiais -->
+      <div class="dont-card">
+        <div class="dont-stage" style="background:#0B132B">
+          <span class="dont-x">✕</span>
+          <svg width="138" height="38" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#84CC16"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" fill="#22C55E">Olivario</text>
+          </svg>
+        </div>
+        <div class="dont-body">
+          <strong>Não usar cores neon / v1.0</strong>
+          <p>Não substitua o Petróleo Mineral por verde-limão, neon ou combinações cromáticas antigas.</p>
+        </div>
+      </div>
+
+      <!-- 3. Gradientes e Glows -->
+      <div class="dont-card">
+        <div class="dont-stage" style="background:#0E1213">
+          <span class="dont-x">✕</span>
+          <svg width="138" height="38" viewBox="0 0 360 96" fill="none">
+            <defs>
+              <filter id="badGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="badGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A39D"/><stop offset="100%" stop-color="#A855F7"/></linearGradient>
+            </defs>
+            <g filter="url(#badGlow)" transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="url(#badGrad)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="url(#badGrad)"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" fill="#F2F5F5" filter="url(#badGlow)">Olivario</text>
+          </svg>
+        </div>
+        <div class="dont-body">
+          <strong>Não aplicar glows ou gradientes</strong>
+          <p>A marca v2.0 é estritamente flat. Proibido drop-shadow, brilho externo, 3D ou degradês.</p>
+        </div>
+      </div>
+
+      <!-- 4. Rotação -->
+      <div class="dont-card">
+        <div class="dont-stage">
+          <span class="dont-x">✕</span>
+          <svg width="135" height="44" viewBox="0 0 360 110" fill="none">
+            <g transform="rotate(-11 180 55) translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#0E1213" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#257A75"/>
+              <text x="80" y="37" font-family="Manrope, sans-serif" font-weight="700" font-size="38" fill="#0E1213">Olivario</text>
+            </g>
+          </svg>
+        </div>
+        <div class="dont-body">
+          <strong>Não rotacionar ou inclinar</strong>
+          <p>O logotipo deve permanecer sempre a 0° (horizontal), mantendo o eixo de 45° da folha intacto.</p>
+        </div>
+      </div>
+
+      <!-- 5. Baixo Contraste -->
+      <div class="dont-card">
+        <div class="dont-stage" style="background:#38A39D">
+          <span class="dont-x">✕</span>
+          <svg width="138" height="38" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#1E4D4B" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#257A75"/>
+            </g>
+            <text x="92" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" fill="#1E4D4B">Olivario</text>
+          </svg>
+        </div>
+        <div class="dont-body">
+          <strong>Não aplicar sem contraste</strong>
+          <p>Sobre fundos coloridos ou fotos, utilize a versão Monocromática Branco ou caixa Carbono.</p>
+        </div>
+      </div>
+
+      <!-- 6. Trocar Tipografia -->
+      <div class="dont-card">
+        <div class="dont-stage">
+          <span class="dont-x">✕</span>
+          <svg width="142" height="38" viewBox="0 0 360 96" fill="none">
+            <g transform="translate(12, 16)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#0E1213" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#257A75"/>
+            </g>
+            <text x="92" y="55" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#0E1213">Olivario</text>
+          </svg>
+        </div>
+        <div class="dont-body">
+          <strong>Não alterar a tipografia</strong>
+          <p>Nunca redigite o wordmark em fontes serifadas, cursivas ou fora da família Manrope Bold.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Checklist de Boas Práticas na Produção de Materiais</h3>
+    <div class="g2">
+      <div class="callout" style="margin:0">
+        <strong>✓ Em Apresentações &amp; Propostas (PDF/Slide)</strong><br/>
+        Utilize capa em <strong>Carbono (#0E1213)</strong> com logo Dark e páginas internas em <strong>Branco / Papel Mineral (#F8FAFA)</strong> com logo Light e tabelas limpas. Essa alternância equilibra impacto executivo e conforto de leitura.
+      </div>
+      <div class="callout" style="margin:0">
+        <strong>✓ Em Interfaces Web &amp; Sistemas</strong><br/>
+        Mantenha no máximo <strong>uma cor de destaque (#38A39D)</strong> por tela. Evite competir com badges multicoloridos; use a cor Petróleo apenas onde você quer guiar a ação ou atenção do cliente.
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">09 / 10</span>
+  </div>
+</section>
+
+<!-- ========================================================================
+     PÁGINA 10 — 09. APLICAÇÕES OFICIAIS, KIT DE ATIVOS & GOVERNANÇA
+     ======================================================================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="sec-hd">
+      <span class="sec-num">09</span>
+      <h2 class="sec-title">Aplicações Oficiais &amp; Governança</h2>
+    </div>
+
+    <p class="lead" style="margin-bottom:4mm">
+      Referência prática de como a identidade visual v2.0 se desdobra nos principais pontos de contato comerciais e digitais da Olivario Software.
+    </p>
+
+    <!-- 1. Web UI Header & Hero Strip -->
+    <div class="eyebrow-sm" style="margin-bottom:1.8mm">1. Interface Web Institucional (olivario.com.br)</div>
+    <div style="background:#0E1213;border:1px solid #222C2E;border-radius:10px;padding:4mm 5.5mm;margin-bottom:4.5mm;color:#F2F5F5">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:3mm;border-bottom:1px solid #222C2E;margin-bottom:3.5mm">
+        <svg width="110" height="24" viewBox="0 0 215 52" fill="none">
+          <g transform="translate(4, 4) scale(0.68)">
+            <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+          </g>
+          <text x="58" y="34" font-family="Manrope, sans-serif" font-weight="700" font-size="28" letter-spacing="-0.8" fill="#F2F5F5">Olivario</text>
+        </svg>
+        <div style="display:flex;gap:14px;font-size:7.8pt;color:#95A3A6">
+          <span>Soluções</span><span>Sobre Nós</span><span>Metodologia</span><span>Contato</span>
+        </div>
+        <span style="background:#38A39D;color:#081312;font-size:7.4pt;font-weight:700;padding:4px 10px;border-radius:5px">Agendar Diagnóstico</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6mm">
+        <div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:6.8pt;color:#38A39D;background:#132626;border:1px solid #214544;padding:2px 7px;border-radius:4px">● ENGENHARIA &amp; IA APLICADA</span>
+          <div style="font-family:'Manrope',sans-serif;font-size:13pt;font-weight:700;color:#F2F5F5;margin-top:2mm;letter-spacing:-0.02em">
+            Tecnologia sob medida para operações <span style="color:#38A39D">exigentes.</span>
+          </div>
+        </div>
+        <div style="background:#151B1C;border:1px solid #222C2E;border-radius:8px;padding:3mm 4mm;min-width:54mm">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:6.5pt;color:#38A39D">STATUS OPERACIONAL</div>
+          <div style="font-size:8pt;color:#F2F5F5;font-weight:600;margin-top:1mm">Sistemas · Agentes IA · APIs</div>
+          <div style="font-size:7pt;color:#95A3A6">Atendimento Brasil &amp; Global</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Email Signature + 3. Business Card -->
+    <div class="g2" style="gap:4.5mm;margin-bottom:4.5mm">
+      <!-- Email signature -->
+      <div>
+        <div class="eyebrow-sm" style="margin-bottom:1.8mm">2. Assinatura de E-mail Corporativa</div>
+        <div class="card-white" style="padding:4mm;display:flex;gap:3.8mm;align-items:center;height:31mm">
+          <svg width="44" height="44" viewBox="0 0 80 80" fill="none" style="flex-shrink:0">
+            <rect width="80" height="80" rx="14" fill="#0E1213"/>
+            <g transform="translate(8, 8)">
+              <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+            </g>
+          </svg>
+          <div style="border-left:1.5px solid #257A75;padding-left:3.5mm">
+            <div style="font-family:'Manrope',sans-serif;font-size:9.5pt;font-weight:700;color:#0E1213">Mário Fernandes</div>
+            <div style="font-size:7.6pt;font-weight:600;color:#257A75;margin-bottom:1.5mm">Fundador &amp; Engenheiro Chefe · Olivario Software</div>
+            <div style="font-size:7.4pt;color:#4D5C5F;line-height:1.45">
+              contato@olivario.com.br · <strong>olivario.com.br</strong><br/>
+              linkedin.com/in/mariofernandes340/
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Card Front & Back -->
+      <div>
+        <div class="eyebrow-sm" style="margin-bottom:1.8mm">3. Cartão de Visitas (Frente &amp; Verso)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;height:31mm">
+          <div style="background:#0E1213;border:1px solid #222C2E;border-radius:8px;padding:3.5mm;display:flex;flex-direction:column;justify-content:space-between">
+            <svg width="88" height="24" viewBox="0 0 360 96" fill="none">
+              <g transform="translate(8, 16)">
+                <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D"/>
+              </g>
+              <text x="88" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="38" fill="#F2F5F5">Olivario</text>
+              <text x="90" y="73" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11.5" letter-spacing="4.6" fill="#38A39D">SOFTWARE</text>
+            </svg>
+            <div style="font-size:6.8pt;color:#95A3A6">Sistemas Sob Medida · Automação &amp; IA</div>
+          </div>
+          <div style="background:#F8FAFA;border:1px solid #DCE4E6;border-radius:8px;padding:3.5mm;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="font-family:'Manrope',sans-serif;font-size:8.6pt;font-weight:700;color:#0E1213">Mário Fernandes</div>
+              <div style="font-size:6.9pt;color:#257A75;font-weight:600">Fundador</div>
+            </div>
+            <div style="font-size:6.8pt;color:#4D5C5F;line-height:1.45">
+              contato@olivario.com.br<br/>
+              olivario.com.br<br/>
+              <span style="color:#6B7B7E">Patos de Minas, MG · Brasil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Kit de Ativos -->
+    <div class="eyebrow-sm" style="margin-bottom:2mm">4. Inventário Oficial de Vetores (docs/logos/)</div>
+    <table class="tbl" style="margin-bottom:4.5mm">
+      <thead>
+        <tr>
+          <th style="width:36%">Arquivo Vetorial (SVG v2.0)</th>
+          <th style="width:24%">Aplicação</th>
+          <th style="width:40%">Contexto Recomendado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>logo-olivario-dark.svg</code></td>
+          <td>Horizontal Principal</td>
+          <td>Site oficial, interfaces dark, capas de propostas</td>
+        </tr>
+        <tr>
+          <td><code>logo-olivario-horizontal.svg</code></td>
+          <td>Horizontal Light</td>
+          <td>Propostas comerciais, contratos, documentos A4</td>
+        </tr>
+        <tr>
+          <td><code>logo-olivario-vertical-dark.svg</code> / <code>.svg</code></td>
+          <td>Empilhado Dark / Light</td>
+          <td>Materiais quadrados, apresentações, eventos</td>
+        </tr>
+        <tr>
+          <td><code>logo-olivario-mono-black.svg</code> / <code>white.svg</code></td>
+          <td>Monocromático 1 Cor</td>
+          <td>Carimbos, documentos fiscais, gravação a laser</td>
+        </tr>
+        <tr>
+          <td><code>symbol-olivario-app-icon.svg</code> / <code>icon.svg</code></td>
+          <td>App Icon / Símbolo</td>
+          <td>Avatares (LinkedIn, GitHub, WhatsApp Business)</td>
+        </tr>
+        <tr>
+          <td><code>favicon-olivario.svg</code></td>
+          <td>Favicon Vetorial</td>
+          <td>Abas de navegador e atalhos PWA (traço otimizado)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="padding:3.2mm 4.5mm">
+      <strong>Governança &amp; Controle de Versão (Edição 2.0):</strong> Este manual rege oficialmente a identidade visual da <strong>Olivario Software</strong> a partir de 2026/2027, substituindo a Edição 1.0. Alterações estruturais no símbolo ou paleta devem ser versionadas no repositório oficial (<code>docs/</code>). <strong>Titular:</strong> Mário Fernandes · <strong>Web:</strong> olivario.com.br.
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Olivario Software · Manual de Identidade Visual (Edição 2.0)</span>
+    <span class="pf-num">10 / 10</span>
+  </div>
+</section>
+
+</body>
+</html>

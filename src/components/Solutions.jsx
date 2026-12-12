@@ -3,9 +3,8 @@ import { Bot, LayoutDashboard, Workflow, Compass, ArrowUpRight, Check } from 'lu
 
 const solutions = [
   {
+    code: '01',
     icon: Bot,
-    color: 'text-[#22C55E]',
-    bg: 'bg-[#22C55E]/10 border-[#22C55E]/25',
     badge: 'Alta Produtividade',
     title: 'Soluções de Inteligência Artificial',
     description:
@@ -17,27 +16,25 @@ const solutions = [
     ],
   },
   {
+    code: '02',
     icon: LayoutDashboard,
-    color: 'text-[#0284C7]',
-    bg: 'bg-[#0284C7]/10 border-[#0284C7]/25',
-    badge: 'Exclusivo para sua Empresa',
-    title: 'Sistemas & Plataformas Sob Medida',
+    badge: 'Sob Medida',
+    title: 'Sistemas & Plataformas Exclusivas',
     description:
-      'Quando ferramentas prontas não atendem à realidade da sua operação, criamos sistemas exclusivos, fáceis de usar e projetados exatamente para a rotina do seu negócio.',
+      'Quando ferramentas prontas não atendem à realidade da sua operação, criamos sistemas exclusivos, rápidos e projetados exatamente para a rotina do seu negócio.',
     features: [
       'Portais exclusivos para clientes, fornecedores e equipe',
       'Painéis de gestão e indicadores estratégicos em tempo real',
-      'Aplicações web rápidas, seguras e preparadas para crescer',
+      'Aplicações web seguras e preparadas para sustentar crescimento',
     ],
   },
   {
+    code: '03',
     icon: Workflow,
-    color: 'text-[#84CC16]',
-    bg: 'bg-[#84CC16]/10 border-[#84CC16]/25',
     badge: 'Eficiência Operacional',
     title: 'Automação & Integração de Processos',
     description:
-      'Acabe com o retrabalho e as planilhas desconectadas. Conectamos suas ferramentas de vendas, WhatsApp, atendimento e financeiro para que tudo funcione em sintonia.',
+      'Acabe com o retrabalho e as planilhas desconectadas. Conectamos suas ferramentas de vendas, WhatsApp, atendimento e financeiro para que tudo opere em sintonia.',
     features: [
       'Integração completa entre sistemas internos, WhatsApp e financeiro',
       'Eliminação de tarefas manuais repetitivas entre setores',
@@ -45,13 +42,12 @@ const solutions = [
     ],
   },
   {
+    code: '04',
     icon: Compass,
-    color: 'text-emerald-400',
-    bg: 'bg-emerald-500/10 border-emerald-500/25',
     badge: 'Visão Estratégica',
     title: 'Consultoria & Modernização Digital',
     description:
-      'Ajudamos sua empresa a tomar as melhores decisões tecnológicas com clareza, substituindo processos lentos por soluções modernas que trazem retorno real.',
+      'Ajudamos sua empresa a tomar decisões tecnológicas com clareza, substituindo processos lentos por arquiteturas modernas que trazem retorno financeiro mensurável.',
     features: [
       'Mapeamento de gargalos comerciais e operacionais',
       'Estruturação de ferramentas e fluxos digitais escaláveis',
@@ -66,50 +62,56 @@ export default function Solutions({ onOpenContact }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#22C55E] mb-2">
-              Nossas Soluções
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-petrol mb-3">
+              01 · Nossas Soluções
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-              O que fazemos para impulsionar a sua empresa.
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ice">
+              O que construímos para impulsionar a sua operação.
             </h2>
           </div>
-          <p className="text-slate-400 max-w-md text-sm sm:text-base">
-            Soluções digitais pensadas para gerar retorno financeiro, economizar horas da sua equipe e estruturar o crescimento do seu negócio.
+          <p className="text-slate-mineral max-w-md text-sm sm:text-base leading-relaxed">
+            Soluções digitais pensadas para gerar retorno financeiro, economizar horas da equipe e estruturar o crescimento do negócio.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {solutions.map((item, idx) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {solutions.map((item) => {
             const Icon = item.icon;
             return (
               <div
-                key={idx}
-                className="tech-card rounded-2xl p-8 flex flex-col justify-between group"
+                key={item.code}
+                className="exec-card p-7 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className={`w-12 h-12 rounded-xl border flex items-center justify-center ${item.bg}`}>
-                      <Icon className={`w-6 h-6 ${item.color}`} />
+                    <div className="w-10 h-10 rounded-md bg-surface-deep border border-mineral group-hover:border-petrol/40 transition-colors flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-petrol" strokeWidth={1.75} />
                     </div>
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
-                      {item.badge}
+                    <span className="font-mono text-[11px] font-medium px-2.5 py-1 rounded bg-surface-deep border border-mineral text-slate-mineral">
+                      {item.code} · {item.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#22C55E] transition-colors">
+                  <h3 className="font-display text-xl font-bold text-ice mb-2.5 tracking-[-0.015em]">
                     {item.title}
                   </h3>
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-slate-mineral text-sm sm:text-[15px] leading-relaxed mb-6">
                     {item.description}
                   </p>
                 </div>
 
                 <div>
-                  <div className="border-t border-slate-800/80 pt-5 mb-5">
+                  <div className="border-t border-mineral pt-5 mb-5">
                     <ul className="space-y-2.5">
                       {item.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="text-sm text-slate-300 flex items-start gap-2.5">
-                          <Check className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
+                        <li
+                          key={fIdx}
+                          className="text-sm text-ice/85 flex items-start gap-2.5"
+                        >
+                          <Check
+                            className="w-4 h-4 text-petrol shrink-0 mt-0.5"
+                            strokeWidth={1.75}
+                          />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -118,9 +120,10 @@ export default function Solutions({ onOpenContact }) {
 
                   <button
                     onClick={onOpenContact}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#22C55E] hover:text-[#84CC16] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-petrol hover:text-ice transition-colors"
                   >
-                    Falar sobre esta solução <ArrowUpRight className="w-4 h-4" />
+                    Falar sobre esta solução
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
                   </button>
                 </div>
               </div>

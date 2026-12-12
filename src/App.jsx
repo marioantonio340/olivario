@@ -12,7 +12,10 @@ export default function App() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div id="top" className="min-h-screen bg-[#0B132B] flex flex-col justify-between selection:bg-[#22C55E]/30 selection:text-white">
+    <div
+      id="top"
+      className="min-h-screen bg-carbon text-ice flex flex-col justify-between selection:bg-petrol/25 selection:text-ice"
+    >
       <Navbar onOpenContact={() => setIsContactOpen(true)} />
 
       <main className="flex-grow">

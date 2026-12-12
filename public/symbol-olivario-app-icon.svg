@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Olivario Software — App Icon</title>
+  <rect x="8" y="8" width="496" height="496" rx="96" fill="#0E1213" stroke="#222C2E" stroke-width="10" />
+  <g transform="translate(80, 80) scale(5.5)">
+    <path d="M 32 11 A 21 21 0 1 0 53 32" stroke="#F2F5F5" stroke-width="4.8" stroke-linecap="round" />
+    <path d="M 35 29 C 35 18 42 11 53 11 C 53 22 46 29 35 29 Z" fill="#38A39D" />
+  </g>
+</svg>
