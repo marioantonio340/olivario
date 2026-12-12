@@ -11,7 +11,7 @@ export default function ContactSection({ onOpenContact }) {
             <div className="lg:col-span-7 space-y-5">
               <div className="exec-badge">
                 <span className="w-1.5 h-1.5 rounded-full bg-petrol" />
-                <span>04 · Atendimento Corporativo</span>
+                <span>05 · Atendimento Corporativo</span>
               </div>
 
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ice">

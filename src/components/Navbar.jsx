@@ -21,6 +21,7 @@ export default function Navbar({ onOpenContact }) {
   const navItems = [
     { id: 'solucoes', label: 'Soluções' },
     { id: 'dna', label: 'Sobre Nós' },
+    { id: 'planos', label: 'Planos & Demo' },
     { id: 'metodologia', label: 'Como Trabalhamos' },
     { id: 'contato', label: 'Contato' },
   ];
@@ -34,7 +35,7 @@ export default function Navbar({ onOpenContact }) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 py-3.5">
+        <div className="flex items-center justify-between py-3.5">
           {/* Official Brand Logo v2.0 */}
           <a
             href="#top"
@@ -49,7 +50,7 @@ export default function Navbar({ onOpenContact }) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-mineral">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-mineral">
             {navItems.map((item) => (
               <button
                 key={item.id}

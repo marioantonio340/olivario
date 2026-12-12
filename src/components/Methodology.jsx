@@ -46,7 +46,7 @@ export default function Methodology({ onOpenContact }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-petrol mb-3">
-            03 · Como Trabalhamos
+            04 · Como Trabalhamos
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ice">
             Do diagnóstico inicial ao resultado em operação.
